@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ijazat · A Muslim matrimonial platform (concept by Moiz Hussain)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Ijazat is a concept design for a Muslim matrimonial platform where photos and chat open only when both sides say yes. Concept design by Moiz Hussain.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ijazat · The door opens when both sides say yes">
+<meta property="og:description" content="A concept homepage for a Muslim matrimonial platform. Concept design by Moiz Hussain.">
+<meta property="og:url" content="https://moizhussain27.github.io/ijazat-sample/">
+<meta property="og:image" content="https://moizhussain27.github.io/ijazat-sample/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1238">
+<link rel="icon" href="img/seal.webp">
+<link rel="preload" href="img/epilogue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/leaf-l.webp" as="image">
+<link rel="preload" href="img/leaf-r.webp" as="image">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face{font-family:Epilogue;src:url(img/epilogue.woff2) format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:Figtree;src:url(img/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+@font-face{font-family:Nastaliq;src:url(img/nastaliq.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{--lapis:#122b80;--cobalt:#2447c8;--night:#0a1238;--zard:#f7a51c;--anar:#6a0d2a;--plaster:#f3e6ca;--firoza:#0b8587;--brick:#b63d18;--ink:#160c17;--wax:#c4142e;--g:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+ul{list-style:none}
+h1,h2,h3,.d{font-family:Epilogue,Figtree,sans-serif;font-weight:900;letter-spacing:-.05em;line-height:.88;text-wrap:balance}
+.ur{font-family:Nastaliq,serif;direction:rtl;font-weight:700;letter-spacing:0;line-height:2}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--zard);outline-offset:3px}
+section{position:relative}
+.cut{--c:12px;clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 24px;font-weight:800;font-size:16px;line-height:1.15;background:var(--zard);color:var(--ink);text-decoration:none;transition:background-color .2s,transform .2s}
+.btn:hover{background:#ffc04f}.btn:active{transform:scale(.97)}
+.btn.line{background:none;box-shadow:none;text-decoration:underline;text-underline-offset:5px;padding-inline:10px}
+/* enamel house plate */
+.plate{display:inline-block;background:#fbf4e3;color:var(--lapis);font-weight:800;font-size:14px;line-height:1.25;padding:9px 14px;box-shadow:inset 0 0 0 2.5px #fbf4e3,inset 0 0 0 4px var(--lapis);text-decoration:none}
+
+/* nav */
+.nav{position:fixed;z-index:60;inset:14px 14px auto;display:flex;align-items:center;gap:10px;pointer-events:none}
+.nav>*{pointer-events:auto}
+.nav .b{display:flex;align-items:center;gap:10px;font:900 19px/1 Epilogue;letter-spacing:-.04em;padding:6px 16px;height:44px}
+.nav .b .ur{font-size:16px;line-height:1;padding-bottom:9px}
+.nav .by{margin-left:auto;display:flex;align-items:center;height:44px}
+.nav .try{min-height:44px;padding:8px 18px;font-size:15px}
+@media(max-width:700px){.nav{inset:10px 10px auto}.nav .by{font-size:12px;padding:6px 10px;height:40px}.nav .b{height:40px;font-size:17px;padding:4px 12px}.nav .try{display:none}}
+
+/* ---------- the door (shared) ---------- */
+.doors{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 50%}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transform-style:preserve-3d;--t:calc(var(--o,1)*80deg)}
+.leaf.l{left:0;transform-origin:0 50%;transform:rotateY(var(--t))}
+.leaf.r{right:0;transform-origin:100% 50%;transform:rotateY(calc(var(--t)*-1))}
+.leaf .f{position:absolute;inset:0;overflow:hidden;background:var(--lapis) center/cover}
+.leaf.l .f{background-image:url(img/leaf-l.webp);background-position:100% 50%}
+.leaf.r .f{background-image:url(img/leaf-r.webp);background-position:0 50%}
+.leaf .f::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,5,24,.75),rgba(6,5,24,.25));opacity:var(--o,1)}
+.leaf.r .f::after{background:linear-gradient(-90deg,rgba(6,5,24,.75),rgba(6,5,24,.25))}
+.leaf .e{position:absolute;top:0;bottom:0;width:26px;background:linear-gradient(90deg,#0a1a52,#ffb65a)}
+.leaf.l .e{left:100%;transform-origin:0 50%;transform:rotateY(90deg)}
+.leaf.r .e{right:100%;transform-origin:100% 50%;transform:rotateY(-90deg)}
+.knk{position:absolute;width:var(--k);height:var(--k);z-index:3;filter:drop-shadow(0 14px 12px rgba(0,0,30,.55))}
+.knk img{position:absolute;inset:0;width:100%}
+.knk .ring{inset:auto;left:10%;width:80%;top:52%;transform-origin:50% 8%}
+.leaf.l .knk{right:0;transform:translateX(-14%)}.leaf.r .knk{left:0;transform:translateX(14%)}
+.knk.go .ring{animation:knock .9s cubic-bezier(.3,0,.6,1)}
+@keyframes knock{0%,100%{transform:none}18%{transform:rotateX(-46deg) translateY(-5%)}30%{transform:none}52%{transform:rotateX(-38deg) translateY(-4%)}66%{transform:none}}
+
+/* ---------- 1. gate ---------- */
+.gate{height:400vh;background:var(--night)}
+.gs{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.gs .court{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(calc(1.32 - var(--z,1)*.32))}
+.gs .veil{position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,6,24,.94) 4%,rgba(18,6,24,.72) 34%,rgba(18,6,24,0) 66%);opacity:var(--c,1)}
+.gs .doors{transform:scale(calc(1 + var(--z,1)*1.15));opacity:calc(1 - var(--v,1))}
+.gs .seam{position:absolute;left:50%;top:0;bottom:0;width:calc(6px + var(--s,1)*30vw);transform:translateX(-50%);background:radial-gradient(50% 60% at 50% 55%,#fff3cf,rgba(255,176,64,.75) 35%,rgba(255,140,30,0) 72%);opacity:calc(var(--s,1)*(1 - var(--z,1)));mix-blend-mode:screen;pointer-events:none}
+.wm{position:absolute;inset:0;z-index:2;display:flex;align-items:center}
+.wm img{height:var(--lh);width:auto;max-width:none;filter:drop-shadow(0 .06em .05em rgba(2,3,30,.8)) drop-shadow(0 18px 18px rgba(2,3,30,.5));font-size:var(--lh)}
+.gs{--lh:min(17vw,46vh)}
+.leaf.l .wm{justify-content:flex-end;padding-right:.5vw}.leaf.r .wm{padding-left:.5vw}
+.wm.p{display:none}
+.gs .knk{--k:min(9vw,17vh);top:73%}
+.g-plate{position:absolute;z-index:4;bottom:26px;font-size:16px;padding:14px 20px;max-width:min(400px,44vw);opacity:calc(1 - var(--s,1)*4)}
+.g-plate.a{left:26px}.g-plate.z{right:26px}
+.g-in{position:absolute;z-index:5;left:var(--g);right:var(--g);bottom:7vh;color:#fff;display:grid;grid-template-columns:1.55fr 1fr;gap:5vw;align-items:end;opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1))*70px))}
+.g-in h2{font-size:clamp(50px,8.4vw,150px)}
+.g-in p{font-size:clamp(17px,1.45vw,22px);max-width:36ch;margin-bottom:20px}
+@media(max-width:700px){
+ .gs{--lh:min(39vw,20vh)}.wm.w{display:none}.leaf .wm.p{display:flex;flex-direction:column;justify-content:center;gap:1.4vh;padding-bottom:17vh}
+ .leaf.l .wm.p{align-items:flex-end;padding-right:5px}.leaf.r .wm.p{align-items:flex-start;padding-left:5px}
+ .gs .knk{--k:21vw;top:74.5%}.g-plate{font-size:13px;padding:10px 13px;bottom:14px;max-width:47vw}.g-plate.a{left:10px}.g-plate.z{right:10px}
+ .g-in{grid-template-columns:1fr;gap:18px;bottom:5vh}.g-in h2{font-size:15.5vw}.gate{height:330vh}
+}
+
+/* ---------- 2. adab ---------- */
+.ad{background:var(--zard);padding:17vh 0 15vh;overflow:clip}
+.ad::before{content:"";position:absolute;inset:0;background:#e58d07;opacity:.5;-webkit-mask:url(img/jali.svg) 0 0/280px;mask:url(img/jali.svg) 0 0/280px;clip-path:polygon(62% 0,100% 0,100% 100%,38% 100%)}
+.ad .w{position:relative;display:block;font-size:clamp(68px,15.6vw,300px);line-height:.92;padding-inline:var(--g);white-space:nowrap;color:var(--ink);transform:translateX(calc((1 - var(--p,1))*var(--from,-14vw)))}
+.ad .w i{font-style:normal;opacity:calc(.13 + var(--p,1)*.87)}
+.ad .w:nth-child(2){text-align:right;--from:14vw}.ad .w:nth-child(4){text-align:right;--from:14vw}
+.ad .ask{position:relative;display:grid;grid-template-columns:minmax(300px,32ch) 1fr;gap:5vw;align-items:end;padding:9vh var(--g) 0}
+.ad .ask p{font-size:clamp(18px,1.55vw,24px);font-weight:600;line-height:1.42}
+.ad .ask p+p{margin-top:1em}
+.ad .ask .ur{font-size:clamp(84px,12.6vw,250px);padding-right:.12em;line-height:1.75;color:#fff;text-align:left;justify-self:end;white-space:nowrap;margin:-.45em 0 -.35em;text-shadow:0 .03em 0 #b86a00}
+@media(max-width:700px){.ad{padding:13vh 0 11vh}.ad .w{font-size:17vw;line-height:1.02}.ad .ask{grid-template-columns:1fr}.ad .ask .ur{font-size:18.5vw;order:-1;margin:-.2em 0 0}}
+
+/* ---------- 3. taaq wall ---------- */
+.tq{background:var(--anar);color:#fdeedd;height:auto}.js .tq{height:520vh}
+html:not(.js) .ts{position:relative;overflow-x:auto}html:not(.js) .trk{position:relative;height:100vh}html:not(.js) .chat li{opacity:1;transform:none}html:not(.js) .chat{display:flex}html:not(.js) .kd,html:not(.js) .gate,html:not(.js) .an{height:auto}
+.ts{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.ts::before{content:"";position:absolute;inset:0;background:radial-gradient(70% 70% at 30% 20%,rgba(255,120,90,.28),transparent),linear-gradient(0deg,rgba(20,0,14,.55),transparent 45%)}
+.ts .floor{position:absolute;left:0;right:0;bottom:0;height:11vh;background:#45071b;box-shadow:0 -5px 0 #8c1c3d}
+.trk{position:absolute;left:0;top:0;height:100%;display:flex;align-items:flex-end;gap:7vw;padding:0 9vw 0 var(--g);will-change:transform}
+.t-in{align-self:center;width:min(56vw,860px);flex:none}
+.t-in h2{font-size:clamp(56px,9.4vw,180px)}
+.t-in p{max-width:44ch;margin-top:28px;font-size:clamp(17px,1.4vw,21px)}
+.nic{flex:none;position:relative;display:grid;margin-bottom:11vh}
+.nic .ph{position:relative;aspect-ratio:1/1.4;height:var(--h);filter:drop-shadow(0 26px 26px rgba(20,0,10,.55))}
+.arch{position:absolute;inset:0;overflow:hidden;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M1 140V69C1 32 34 11 50 1C66 11 99 32 99 69V140Z'/%3E%3C/svg%3E") 0 0/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140' preserveAspectRatio='none'%3E%3Cpath d='M1 140V69C1 32 34 11 50 1C66 11 99 32 99 69V140Z'/%3E%3C/svg%3E") 0 0/100% 100%}
+.arch img{width:100%;height:100%;object-fit:cover;transition:filter 1.4s,transform 1.4s}
+.lock .arch img{filter:blur(17px) saturate(1.15);transform:scale(1.14)}
+.lock .arch::after{content:"";position:absolute;inset:0;background:rgba(30,6,22,.78);-webkit-mask:url(img/jali.svg) 50% 0/calc(var(--h)*.17);mask:url(img/jali.svg) 50% 0/calc(var(--h)*.17)}
+.nic .tag{position:absolute;left:50%;bottom:14%;transform:translateX(-50%);white-space:nowrap;z-index:2}
+.bio{position:absolute;z-index:3}
+.bio h3{font-size:clamp(28px,2.9vw,50px);letter-spacing:-.04em}
+.bio .l{font-weight:600;opacity:.95;margin-top:8px}
+.nic .side{padding:0 0 2vh 26px;max-width:290px;align-self:end}
+.nic .side h3{font-size:clamp(30px,3.2vw,56px)}
+.nic .side li{border-top:1.5px solid rgba(253,238,221,.35);padding:8px 0;font-size:15.5px;font-weight:600}
+.nic .side ul{margin-top:16px}
+.nic.row{grid-template-columns:auto auto}
+.nic.up{margin-bottom:21vh}
+.seal{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:15px}
+.seal img{width:46px;height:46px}
+.sheet{align-self:center;flex:none;width:min(92vw,560px);background:var(--plaster);color:var(--ink);padding:30px 32px 26px;margin-bottom:0;position:relative}
+.sheet header h3{margin-top:8px}.sheet header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.sheet h3{font-size:clamp(38px,3.7vw,62px)}
+.sheet .lang{display:flex;background:var(--ink);color:#fff;flex:none}
+.sheet .lang button{min-height:44px;min-width:52px;padding:4px 12px;font-weight:800;font-size:14px}
+.sheet .lang button[aria-pressed=true]{background:var(--zard);color:var(--ink)}
+.sheet .lang .ur{font-size:14px;line-height:1.5}
+.sheet dl{display:grid;grid-template-columns:auto 1fr;gap:0 22px;margin-top:16px}
+.sheet dt,.sheet dd{padding:9px 0;border-top:1.5px solid #d8c39a;font-size:16px}
+.sheet dt{font-weight:600;color:#6d4a33}.sheet dd{font-weight:800}
+.sheet.u dl{direction:rtl;font-family:Nastaliq,serif}.sheet.u dt,.sheet.u dd{line-height:2.05;padding:1px 0 5px;font-size:15.5px}
+.sheet footer{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.sheet .stamp{position:absolute;right:26px;bottom:78px;width:112px;transform:rotate(-11deg);pointer-events:none}
+.sheet.u .stamp{right:auto;left:26px}
+@media(max-width:700px){
+ .js .tq{height:560vh}.t-in{width:86vw}.t-in h2{font-size:16.5vw}.trk{gap:12vw;padding-right:6vw}
+ .nic.row{grid-template-columns:1fr}.nic .side{padding:14px 0 0;max-width:78vw}.nic .side li{padding:6px 0;font-size:15px}
+ .nic,.nic.up{margin-bottom:0;align-self:center}.nic .ph{height:var(--hm)}.lock .arch::after{-webkit-mask-size:calc(var(--hm)*.2);mask-size:calc(var(--hm)*.2)}
+ .sheet{width:88vw;padding:20px 18px}.sheet h3{font-size:9.6vw}.sheet dl{gap:0 14px;margin-top:12px}.sheet dt,.sheet dd{font-size:14.5px;padding:7px 0}.sheet .stamp,.sheet.u .stamp{width:66px;bottom:8px;right:12px;left:auto}.sheet footer{padding-right:76px}.ts .floor{height:7vh}
+}
+
+/* ---------- 4. dastak: the signature ---------- */
+.dk{background:var(--night);color:#fff;transition:background-color 1.3s;padding:13vh 0 12vh;overflow:clip}
+.dk.two{background:#a43a0c}
+.dk-h{padding:0 var(--g);display:grid;grid-template-columns:1.7fr 1fr;gap:4vw;align-items:end;margin-bottom:6vh}
+.dk-h h2{font-size:clamp(54px,9.6vw,184px)}
+.dk-h p{font-size:clamp(17px,1.4vw,21px);max-width:38ch}
+.dk-g{position:relative;display:grid;grid-template-columns:minmax(0,1fr) min(48vw,92vh) minmax(0,1fr);align-items:center;gap:3.4vw;padding:0 var(--g)}
+.frame{position:relative;height:min(78vh,46vw);min-height:460px;touch-action:pan-y}
+.frame .in{position:absolute;inset:0;overflow:hidden;background:#1b0b16;box-shadow:0 0 0 14px #301126,0 0 0 18px #c98a2e}
+.frame .rooms{position:absolute;inset:0;padding:0 8.5%;display:grid;grid-template-columns:1fr 1fr;background:radial-gradient(80% 80% at 50% 40%,#ffb347,#c4581a 55%,#4a1210)}
+.room{position:relative;display:grid;place-items:end center;padding:7% 5% 0}
+.room .arch{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1/1.4;--b:15px}
+.room .arch img{filter:blur(15px) saturate(1.1);transform:scale(1.12)}
+.two .room .arch img{filter:none;transform:none}
+.room figcaption{align-self:center;text-align:center;color:#fff;font-weight:800;font-size:clamp(14px,1.2vw,18px);padding:8px 0;line-height:1.25}
+.room figcaption small{display:block;font-weight:600;font-size:.86em;opacity:.95}
+.frame .doors{perspective:1500px}
+.frame .leaf{cursor:grab;transition:transform .9s cubic-bezier(.3,1.15,.5,1);outline-offset:-6px}
+.frame .leaf.drag{transition:none;cursor:grabbing}
+.frame .leaf .f{background-size:auto 100%}
+.frame .knk{--k:clamp(54px,6.4vw,104px);top:44%}
+.pan{align-self:end;padding-bottom:2vh}
+.pan h3{font-size:clamp(26px,2.7vw,46px);letter-spacing:-.04em}
+.pan .who{margin:8px 0 16px;font-weight:600;max-width:26ch}
+.pan .st{display:block;font-weight:800;margin-bottom:14px;color:var(--zard)}
+.pan.his{text-align:right}.pan.his .who{margin-left:auto}.pan .btn{white-space:nowrap}
+.dk.two .pan .st{color:#ffd98c}
+.dk .msg{grid-column:1/-1;text-align:center;font:900 clamp(22px,2.6vw,42px)/1.1 Epilogue;letter-spacing:-.04em;min-height:2.3em;padding-top:4vh}
+.chat{background:var(--plaster);color:var(--ink);display:none;flex-direction:column;width:100%;max-width:400px;align-self:center;justify-self:end}
+.dk.two .chat{display:flex}.dk.two .pan.his{display:none}
+.msg,.chat{position:relative;z-index:7}
+.chat header{background:var(--ink);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800;line-height:1.2}
+.chat header small{display:block;font-weight:500;font-size:13px;margin-top:3px}
+.chat .tools{display:flex;gap:2px}
+.chat .tools button{min-height:44px;padding:4px 9px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.chat ol{list-style:none;padding:18px 16px;display:grid;gap:10px;min-height:270px;align-content:start}
+.chat li{max-width:84%;padding:10px 14px;background:#fff;font-size:15.5px;line-height:1.4;opacity:0;transform:translateY(12px);transition:.5s}
+.chat li.me{justify-self:end;background:var(--lapis);color:#fff}
+.chat li.on{opacity:1;transform:none}
+.chat footer{padding:0 16px 16px;font-size:14px;font-weight:600;color:#5b3a2a}
+@media(max-width:860px){
+ .dk{padding:11vh 0 9vh}.dk-h{grid-template-columns:1fr;gap:18px;margin-bottom:4vh}.dk-h h2{font-size:16vw}
+ .dk-g{grid-template-columns:1fr 1fr;gap:20px 14px}.frame{grid-column:1/-1;grid-row:1;height:104vw;min-height:0;margin:0 calc(8px - var(--g)/2)}
+ .frame .in{box-shadow:0 0 0 8px #301126,0 0 0 11px #c98a2e}.frame .knk{--k:19vw}.pan{padding:0;align-self:start}.pan .who{font-size:14.5px;margin:6px 0 10px}.pan .st{font-size:15px;margin-bottom:10px}.pan .btn{width:100%;padding-inline:8px;font-size:15px}.pan h3{font-size:25px}
+ .dk .msg{grid-row:2;padding-top:12px;min-height:2.6em;font-size:23px}.chat{grid-column:1/-1;max-width:none;justify-self:stretch}.dk.two .pan.her{grid-column:1/-1;order:3}
+}
+
+.pet{position:absolute;z-index:6;top:-6%;width:var(--w);height:calc(var(--w)*.8);left:var(--l);pointer-events:none;border-radius:85% 12% 78% 30%/70% 20% 88% 40%;background:radial-gradient(circle at 25% 25%,#ff8fa0,#cf1740 55%,#8d0a2c);animation:fall var(--d) var(--y) cubic-bezier(.35,.1,.6,1) both}
+@keyframes fall{0%{transform:translate(0,0) rotate3d(1,.4,.2,0deg);opacity:0}6%{opacity:1}88%{opacity:1}100%{transform:translate(var(--m),115vh) rotate3d(1,.4,.6,var(--r));opacity:0}}
+/* ---------- 5. wali ---------- */
+.wl{background:var(--plaster);padding:16vh 0 0;overflow:clip;min-height:128vh}
+.wl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16vh;background:#dcc79c}
+.wl h2{position:relative;z-index:2;padding:0 var(--g);font-size:clamp(64px,14.6vw,290px);color:var(--anar);line-height:.84}
+.wl h2 span{display:block}.wl h2 span+span{text-align:right}
+.wl .key{position:absolute;z-index:1;left:37%;top:7vh;height:112vh;width:auto;max-width:none;transform-origin:50% 15%;transform:rotate(calc(28deg - var(--p,1)*40deg));filter:drop-shadow(26px 34px 22px rgba(70,30,10,.38));pointer-events:none}
+.wl-b{position:relative;z-index:4;display:grid;grid-template-columns:1fr minmax(0,500px);gap:24vw;padding:7vh var(--g) 0;align-items:end}
+.wl-b>div:first-child{padding-bottom:20vh}
+.wl-b p{font-size:clamp(17px,1.4vw,21px);max-width:32ch;font-weight:600}
+.hold{margin-top:24px;display:grid;gap:8px;max-width:270px}
+.hold button{display:flex;justify-content:space-between;align-items:center;min-height:50px;text-align:left;font:900 25px/1 Epilogue;letter-spacing:-.04em;border-bottom:3px solid #cbb084;color:#8a6a4c;padding-top:4px;transition:.25s}
+.hold button::after{content:"";width:16px;height:16px;background:var(--wax);transform:scale(0) rotate(45deg);transition:.3s}
+.hold button[aria-pressed=true]{color:var(--anar);border-color:var(--anar)}.hold button[aria-pressed=true]::after{transform:rotate(45deg)}
+.phone{background:#fff;padding:0;color:var(--ink);box-shadow:0 0 0 9px var(--ink);margin-right:9px}
+.phone .bar{background:var(--anar);color:#fff;padding:20px 22px;font-weight:800;font-size:19px;line-height:1.25}
+.phone .bar small{display:block;font-weight:500;font-size:14.5px;margin-top:4px}
+.phone li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 22px;border-top:1.5px solid #eadfc8;align-items:center}
+.phone li b{font-size:18px}.phone li span{grid-column:1;font-size:15px;color:#55433c}
+.phone .do{grid-row:1/3;grid-column:2;display:flex;gap:6px}
+.phone .do button{min-height:44px;padding:6px 13px;font-weight:800;font-size:14.5px;background:#efe3ca}.phone .do button:first-child{background:var(--anar);color:#fff}
+.phone .do em{font-style:normal;font-weight:800;font-size:15px}
+.phone .note{padding:16px 22px 26px;font-weight:600;font-size:15px;background:#fff7e4}
+@media(max-width:860px){.wl{padding-top:12vh}.wl h2{font-size:19.5vw}.wl .key{left:60%;top:16vh;height:80vh}.wl-b{grid-template-columns:1fr;gap:30px;padding-top:5vh}.wl-b>div:first-child{padding:0;max-width:56vw}.phone li{padding:14px 16px}.phone .bar,.phone .note{padding-inline:16px}.phone{margin:0 9px}}
+
+/* ---------- 6. search ---------- */
+.sr6{background:var(--firoza);color:#fff;padding:15vh var(--g) 13vh}
+.sr6 .q{font-size:clamp(33px,6.15vw,120px);line-height:1.1;letter-spacing:-.05em;max-width:16.5em;text-wrap:pretty}
+.sr6 .q label{display:inline-block;position:relative;color:var(--ink);background:var(--zard);line-height:1;padding:.1em .62em .02em .16em;margin:.03em 0;vertical-align:baseline}
+.sr6 .q label::after{content:"";position:absolute;right:.2em;top:50%;width:.24em;height:.15em;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%);transform:translateY(-30%);pointer-events:none}
+.sr6 select{-webkit-appearance:none;appearance:none;border:0;background:none;font:inherit;letter-spacing:inherit;cursor:pointer;field-sizing:content;max-width:78vw;text-overflow:ellipsis}
+.sr6 option{font:600 16px Figtree;color:var(--ink);background:#fff;letter-spacing:0}
+.res-h{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-top:9vh;font-weight:800;font-size:18px;padding-bottom:12px}
+.res li{display:grid;grid-template-columns:2.1fr .5fr 1.1fr 1fr 1.7fr 1.2fr 46px;gap:16px;align-items:center;border-top:2px solid rgba(255,255,255,.45);padding:11px 0;font-weight:600;font-size:17px;animation:row .5s both}
+.res li b{font:900 clamp(26px,3vw,50px)/1 Epilogue;letter-spacing:-.045em;padding-top:.1em}
+.res li img{width:46px}
+.res .none{display:block;font:900 clamp(26px,3vw,46px)/1.1 Epilogue;letter-spacing:-.04em;padding:26px 0}
+@keyframes row{from{opacity:0;transform:translateX(40px)}}
+@media(max-width:860px){.sr6 .q{font-size:10.4vw;line-height:1.2}.sr6 .q label{padding-block:.16em .06em}.res li{grid-template-columns:1fr auto;gap:2px 12px;font-size:15.5px}.res li b{font-size:29px}.res li span{grid-column:1}.res li img{grid-column:2;grid-row:1/4}.res .a::before{content:"Age "}.res .hid{display:none}}
+
+/* ---------- 7. kundi ---------- */
+.kd{background:var(--ink);color:#f7e9d6;height:300vh}
+.ks{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--y:55%;background:radial-gradient(60% 60% at 50% 50%,#b3460f,#7d2608)}
+.ks .leaf .f::after{opacity:1;background:linear-gradient(0deg,rgba(16,7,19,.95),rgba(16,7,19,.76) 55%,rgba(16,7,19,.86))}
+.ks .leaf{--t:calc(var(--o,0)*80deg)}
+.ks h2{position:absolute;left:var(--g);right:var(--g);bottom:calc(100% - var(--y) + 10vh);font-size:min(11.4vw,19.5vh);transition:opacity .35s,transform .5s}
+.ks h2.b{opacity:0;transform:translateY(.25em);color:var(--zard)}
+.bolted h2.a{opacity:0;transform:translateY(-.2em)}.bolted h2.b{opacity:1;transform:none}
+.rail{position:absolute;left:0;right:0;top:var(--y);height:0}
+.rail .bar{position:absolute;width:94vw;max-width:none;left:3vw;top:0;transform:translate(calc((var(--p,1) - 1)*84vw),-50%);filter:drop-shadow(0 22px 14px rgba(0,0,0,.7))}
+.rail .brk{position:absolute;top:0;width:min(15vw,20vh);transform:translate(-50%,-50%);filter:drop-shadow(0 16px 14px rgba(0,0,0,.6))}
+.ks .low{position:absolute;left:var(--g);right:var(--g);top:calc(var(--y) + 14vh);display:grid;grid-template-columns:1.1fr 1fr;gap:6vw}
+.rep fieldset{border:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rep legend,.blk p{font-size:clamp(17px,1.4vw,21px);font-weight:700}
+.rep label{position:relative;cursor:pointer}
+.rep input{position:absolute;opacity:0}
+.rep label span{display:flex;align-items:center;min-height:46px;padding:8px 16px;background:#37202f;font-weight:700;font-size:16px;transition:.2s}
+.rep input:checked+span{background:var(--plaster);color:var(--ink)}.rep input:focus-visible+span{outline:3px solid var(--zard);outline-offset:2px}
+.rep .out{margin-top:14px;font-weight:600;font-size:16px;min-height:3em;max-width:46ch}
+.slide{position:relative;height:74px;background:#37202f;margin-top:14px;touch-action:pan-y;--x:0px;max-width:520px;user-select:none}
+.slide .fill{position:absolute;inset:0 auto 0 0;width:calc(var(--x) + 74px);background:var(--wax)}
+.slide .kn{position:absolute;left:0;top:0;width:74px;height:74px;padding:5px;transform:translateX(var(--x));cursor:grab;touch-action:none}
+.slide .kn img{width:100%;pointer-events:none}
+.slide .tx{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:18px;padding-left:60px;pointer-events:none}
+.slide.on .tx{padding:0 74px 0 10px}
+.slide.snap .fill,.slide.snap .kn{transition:.35s}
+@media(max-width:860px){.ks{--y:41%}.ks h2{font-size:16.4vw;bottom:calc(100% - var(--y) + 7vh)}.ks .low{grid-template-columns:1fr;gap:20px;top:calc(var(--y) + 9vh)}.rail .bar{width:128vw;left:-14vw;height:auto}.rail .brk{width:21vw}.rail .brk:nth-of-type(2){display:none}.rep label span{font-size:15px;padding:6px 12px;min-height:44px}.rep .out{min-height:3em;font-size:15px;margin-top:10px}.slide{height:62px;margin-top:10px}.slide .kn{width:62px;height:62px}}
+
+/* ---------- 8. admin ---------- */
+.am{background:var(--cobalt);color:#fff;padding:15vh 0 14vh;overflow:clip}
+.am-h{padding:0 var(--g);display:flex;flex-wrap:wrap;justify-content:space-between;gap:26px 5vw;align-items:end}
+.am-h h2{font-size:clamp(54px,10.4vw,200px);max-width:7.4em}
+.am-h p{max-width:34ch;font-size:clamp(17px,1.4vw,21px)}
+.win{margin:8vh 0 0 var(--g);background:var(--plaster);color:var(--ink);display:grid;grid-template-columns:210px 300px 1fr;min-height:600px;position:relative}
+.win .tabs{background:var(--ink);color:#fff;padding:26px 0;display:flex;flex-direction:column}
+.win .tabs strong{font:900 24px/1 Epilogue;letter-spacing:-.04em;padding:0 22px 26px}
+.win .tabs button{text-align:left;min-height:50px;padding:8px 22px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.win .tabs button[aria-selected=true]{background:var(--zard);color:var(--ink)}
+.win .list{border-right:2px solid #dcc79c}
+.win .list button{display:block;width:100%;text-align:left;padding:15px 20px;border-bottom:2px solid #dcc79c;font-weight:800;font-size:17px;min-height:70px;line-height:1.3}
+.win .list small{display:block;font-weight:500;font-size:14.5px}
+.win .list button[aria-current=true]{background:#fff}
+.win .list button.ok{color:#75604d}
+.win .cas{position:relative;padding:34px 38px 30px;overflow:hidden}
+.win .cas h3{font-size:clamp(36px,4.2vw,72px);margin-bottom:4px}
+.win .chk{margin:20px 0;max-width:min(520px,60%)}
+.win .chk li{display:flex;justify-content:space-between;gap:20px;border-top:2px solid #dcc79c;padding:11px 0;font-weight:600}
+.win .chk b{text-align:right}
+.win .act{display:flex;gap:10px;flex-wrap:wrap}
+.win .btn.no{background:#e4d3ad}
+.win .wax{position:absolute;right:5%;top:7%;width:min(250px,34%);transform:rotate(-14deg);opacity:0;pointer-events:none}
+.win .wax.on{opacity:1;animation:stamp .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stamp{0%{transform:rotate(12deg) scale(2.6);opacity:0}55%{transform:rotate(-16deg) scale(.93);opacity:1}100%{transform:rotate(-14deg) scale(1)}}
+.win.hit{animation:hit .3s .22s}
+@keyframes hit{30%{transform:translate(5px,7px)}60%{transform:translate(-3px,-2px)}}
+.win table{width:100%;border-collapse:collapse;font-weight:600}
+.win td,.win th{text-align:left;padding:13px 14px 13px 0;border-top:2px solid #dcc79c;font-size:16px}
+.win th{border:0;font-weight:800}
+.win .full{grid-column:2/4;padding:34px 38px;display:none;overflow-x:auto}
+.win[data-t="1"] .full,.win[data-t="2"] .full,.win[data-t="3"] .full{display:block}
+.win:not([data-t="0"]) .list,.win:not([data-t="0"]) .cas{display:none}
+.win .full h3{font-size:clamp(36px,4.2vw,72px);margin-bottom:20px}
+@media(max-width:980px){.win{margin-left:14px;margin-right:14px;grid-template-columns:1fr;min-height:0}.win .tabs{flex-direction:row;padding:0;overflow-x:auto}.win .tabs strong{display:none}.win .tabs button{padding:8px 9px;gap:6px;white-space:nowrap;font-size:14px;flex:1 0 auto}.win .list{display:flex;overflow-x:auto;border:0;border-bottom:2px solid #dcc79c}.win .list button{min-width:190px;border-right:2px solid #dcc79c;border-bottom:0;padding:12px 16px}.win .cas,.win .full{padding:24px 18px;grid-column:1}.win .wax{width:104px;right:8px;top:8px}.win .chk{max-width:none}.am-h h2{font-size:15.6vw}.win td:nth-child(3),.win th:nth-child(3){display:none}.win .chk li{font-size:15.5px}}
+
+/* ---------- 9. plans ---------- */
+.pl{background:var(--brick);color:#fff;padding:15vh 0 0;overflow:clip}
+.pl h2{padding:0 var(--g);font-size:clamp(56px,11.6vw,220px)}
+.pl-g{display:grid;grid-template-columns:.72fr 1fr 1.42fr;align-items:end;gap:4.5vw;padding:7vh var(--g) 0;border-bottom:16px solid #7c2509}
+.pd{position:relative;cursor:pointer;text-align:left;display:block;width:100%;color:inherit}
+.pd .ap{position:relative;height:var(--h);display:block}
+.pd .lit{position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 75%,#fff2c4,#ffbb3f 48%,#e27a11)}
+.pd .leaf.l,.pd .leaf.r{transition:transform .9s cubic-bezier(.3,1.1,.5,1)}
+.pd .leaf .f{background-size:auto 78%}
+.pd:hover{--ex:.12}
+.pd .leaf{--t:calc((var(--o) + var(--ex,0))*80deg)}
+.pd .bx{position:absolute;inset:0;overflow:hidden;box-shadow:0 0 0 9px #7c2509,0 0 0 12px #f0b25a}
+.pt{padding:0 0 24px}
+.pt h3{font-size:clamp(32px,3.6vw,62px)}
+.pt .pr{font:900 clamp(24px,2vw,34px)/1 Epilogue;letter-spacing:-.03em;color:#ffd27c;margin:12px 0}
+.pt li{font-weight:600;line-height:1.35;padding:5px 0;max-width:34ch}
+.pay{background:#7c2509;padding:7vh var(--g) 11vh;display:grid;grid-template-columns:auto 1fr;gap:3vh 6vw;align-items:center}
+.pay .ways{display:flex;flex-wrap:wrap;gap:4px 3vw}
+.pay .ways button{font:900 clamp(34px,5.4vw,100px)/1 Epilogue;letter-spacing:-.05em;color:#d08a6c;padding:.12em 0 0;min-height:48px;transition:.2s;border-bottom:.07em solid transparent}
+.pay .ways button[aria-pressed=true]{color:#fff;border-color:var(--zard)}
+.pay p{font-size:18px;font-weight:700}.pay output{grid-column:2;font-weight:600;font-size:18px;max-width:52ch;min-height:3em}
+@media(max-width:860px){.pl h2{font-size:15.6vw}.pl-g{grid-template-columns:1fr;gap:34px;border:0}.pdw{display:grid;grid-template-columns:var(--cw) 1fr;gap:26px;align-items:end;margin-left:10px}.pdw:nth-child(2){grid-template-columns:1fr var(--cw);margin:0 10px 0 0}.pdw:nth-child(2) .pt{order:-1}.pd{order:2}.pdw:nth-child(1) .pd,.pdw:nth-child(3) .pd{order:0}.pt{padding:0}.pd .ap{height:var(--hm)}.pt li{font-size:15.5px}.pay{grid-template-columns:1fr;margin-top:50px;padding-top:44px}.pay output{grid-column:1}.pay .ways{gap:4px 24px}.pay .ways button{font-size:12vw}}
+
+/* ---------- 10. andar ---------- */
+.an{height:230vh;background:#f0c795}
+.as{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.as .court{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transform:scale(calc(1.2 - var(--z,1)*.2))}
+.as .wash{position:absolute;inset:0;background:linear-gradient(0deg,rgba(60,14,24,.95),rgba(60,14,24,.82) 34%,rgba(60,14,24,0) 68%)}
+.as .txt{opacity:var(--q,1);transform:translateY(calc((1 - var(--q,1))*60px));position:absolute;left:var(--g);right:var(--g);bottom:4.5vh;color:#fff}
+.as h2{font-size:min(13.4vw,23vh);line-height:.84}
+.as .r{display:grid;grid-template-columns:1.15fr 1fr auto;gap:4vw;align-items:end;margin-top:4vh}
+.as .r p{max-width:46ch;font-weight:600}
+.as .r .ur{font-size:clamp(26px,3vw,50px);line-height:1.9;text-align:right}
+.as .doors{z-index:4;pointer-events:none;transform:scale(calc(1 + var(--q,1)*.62))}
+@media(max-width:860px){.as h2{font-size:18.5vw}.as .r{grid-template-columns:1fr;gap:12px;margin-top:18px}.as .r p{font-size:15.5px}.as .r .ur{text-align:left;font-size:27px;order:-1}.an{height:200vh}}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .gate,.an,.kd{height:auto}.gs,.ks,.as{position:relative}.js .tq{height:auto}.ts{position:relative;height:auto;overflow-x:auto}.trk{position:relative;transform:none!important;height:100vh}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="plate b" href="#top" aria-label="Ijazat, back to top">Ijazat <span class="ur" lang="ur" aria-hidden="true">اجازت</span></a>
+  <span class="plate by">Concept design by Moiz Hussain</span>
+  <a class="btn try cut" href="#dastak">Try the door</a>
+</header>
+
+<main id="top">
+<!-- 1 -->
+<section class="gate" data-scene="gate" aria-label="Ijazat">
+  <h1 class="sr">Ijazat, a Muslim matrimonial platform (concept)</h1>
+  <div class="gs">
+    <img class="court" src="img/court.webp" alt="A lamp-lit haveli courtyard with marigold garlands and a carved screen at the far end" width="2000" height="1500">
+    <div class="veil"></div>
+    <div class="doors" aria-hidden="true">
+      <div class="leaf l"><div class="f">
+        <div class="wm w"><img src="img/I.webp" alt=""><img src="img/J.webp" alt=""><img src="img/A.webp" alt=""></div>
+        <div class="wm p"><img src="img/I.webp" alt=""><img src="img/A.webp" alt=""><img src="img/A.webp" alt=""></div>
+      </div><div class="knk"><img src="img/plate.webp" alt=""><img class="ring" src="img/ring.webp" alt=""></div><div class="e"></div></div>
+      <div class="leaf r"><div class="f">
+        <div class="wm w"><img src="img/Z.webp" alt=""><img src="img/A.webp" alt=""><img src="img/T.webp" alt=""></div>
+        <div class="wm p"><img src="img/J.webp" alt=""><img src="img/Z.webp" alt=""><img src="img/T.webp" alt=""></div>
+      </div><div class="knk"><img src="img/plate.webp" alt=""><img class="ring" src="img/ring.webp" alt=""></div><div class="e"></div></div>
+    </div>
+    <div class="seam"></div>
+    <p class="plate g-plate a">Ijazat means permission. Nobody comes in without it.</p>
+    <p class="plate g-plate z">Scroll to open the door</p>
+    <div class="g-in">
+      <h2>Both sides say yes. Then it opens.</h2>
+      <div><p>A Muslim matrimonial platform for families in Pakistan. Every profile is approved by hand, every photo stays blurred, and every chat waits for two yeses.</p>
+      <a class="btn cut" href="#dastak">Try the door</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="ad" aria-label="The manners behind it">
+  <div class="d"><span class="w" data-w><i>Knock.</i></span><span class="w" data-w><i>Say salam.</i></span><span class="w" data-w><i>Ask ijazat.</i></span><span class="w" data-w><i>Then wait.</i></span></div>
+  <div class="ask">
+    <div><p>Surah An-Nur (24:27) teaches us to ask permission and greet the people of a house before we enter it.</p>
+    <p>A rishta is somebody arriving at your family’s door. This platform keeps the same manners.</p></div>
+    <span class="ur" lang="ur" aria-label="Ijazat hai? May I come in?">اجازت ہے؟</span>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="tq" data-scene="tq" aria-label="Profiles and photo privacy">
+  <div class="ts"><div class="floor"></div>
+    <div class="trk">
+      <div class="t-in"><h2>Every photo sits behind the jali.</h2><p>Visitors read the biodata first. The photo stays blurred, and phone numbers are never shown. These are sample profiles, and the still lifes stand in for photos.</p></div>
+      <article class="nic row lock" style="--h:66vh;--hm:47vh">
+        <div class="ph"><div class="arch"><img src="img/n-plant.webp" alt="Blurred profile photo" loading="lazy"></div><span class="plate tag">Opens on acceptance</span></div>
+        <div class="side"><h3>Ayesha K.</h3><ul><li>27, Karachi</li><li>Doctor, MBBS</li><li>Sunni</li><li>Profile run by her father</li></ul></div>
+      </article>
+      <article class="nic row lock up" style="--h:43vh;--hm:44vh">
+        <div class="ph"><div class="arch"><img src="img/n-surahi.webp" alt="Blurred profile photo" loading="lazy"></div></div>
+        <div class="side"><h3>Bilal R.</h3><ul><li>31, Lahore</li><li>Civil engineer</li><li>Runs his own profile</li></ul></div>
+      </article>
+      <div class="sheet cut" id="sheet">
+        <header><div><p style="font-weight:700">Rishta biodata (sample)</p><h3 id="bn">Ayesha K.</h3></div><div class="lang" role="group" aria-label="Language"><button aria-pressed="true" data-l="en">EN</button><button aria-pressed="false" data-l="ur" class="ur" lang="ur">اردو</button></div></header>
+        <dl id="bd"><dt>Age</dt><dd>27</dd><dt>City</dt><dd>Karachi</dd><dt>Education</dt><dd>MBBS</dd><dt>Work</dt><dd>House officer</dd><dt>Sect</dt><dd>Sunni</dd><dt>Family</dt><dd>Two brothers, one sister</dd><dt>Looking for</dt><dd>28 to 34, prays, settled in Karachi</dd><dt>Managed by</dt><dd>Her father</dd></dl>
+        <footer><span style="font-weight:700">Phone and address stay hidden</span></footer>
+        <img class="stamp" src="img/seal.webp" alt="Approved by the admin">
+      </div>
+      <article class="nic row lock" style="--h:58vh;--hm:44vh">
+        <div class="ph"><div class="arch"><img src="img/n-ittar.webp" alt="Blurred profile photo" loading="lazy"></div><span class="plate tag">Request sent, waiting</span></div>
+        <div class="side"><h3>Hira S.</h3><ul><li>25, Islamabad</li><li>Teacher, BS English</li><li>Profile run by her mother</li></ul></div>
+      </article>
+      <article class="nic row" style="--h:76vh;--hm:47vh">
+        <div class="ph"><div class="arch"><img src="img/n-lamp.webp" alt="Profile photo stand-in, now clear: a lit lamp in a wall niche" loading="lazy"></div><span class="plate tag">Both accepted</span></div>
+        <div class="side"><h3>Zainab M.</h3><ul><li>29, Hyderabad</li><li>Pharmacist</li><li>Both families said yes, so the jali is gone and the photo is clear</li></ul></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="dk" id="dastak" aria-labelledby="dkT">
+  <div class="dk-h"><h2 id="dkT">Two hands on one door.</h2><p>Bilal’s family has sent Ayesha’s family a rishta request. Drag each side of the door, or use the buttons, and see what one yes does. Then try two.</p></div>
+  <div class="dk-g">
+    <div class="pan her"><h3>Her side</h3><p class="who">Ayesha K., Karachi. Her father answers for her.</p><span class="st" data-st="0">Door shut</span><button class="btn cut" data-op="0">Open her side</button></div>
+    <div class="frame"><div class="in"><div class="rooms">
+        <figure class="room"><div class="arch"><img src="img/n-plant.webp" alt="Her photo"></div><figcaption>Ayesha K.<small data-cap>Photo blurred</small></figcaption></figure>
+        <figure class="room"><div class="arch"><img src="img/n-books.webp" alt="His photo"></div><figcaption>Bilal R.<small data-cap>Photo blurred</small></figcaption></figure></div>
+      <div class="doors"><div class="leaf l" data-i="0"><div class="f"></div><div class="knk"><img src="img/plate.webp" alt="" draggable="false"><img class="ring" src="img/ring.webp" alt="" draggable="false"></div><div class="e"></div></div>
+      <div class="leaf r" data-i="1"><div class="f"></div><div class="knk"><img src="img/plate.webp" alt="" draggable="false"><img class="ring" src="img/ring.webp" alt="" draggable="false"></div><div class="e"></div></div></div></div></div>
+    <div class="pan his"><h3>His side</h3><p class="who">Bilal R., Lahore. He runs his own profile.</p><span class="st" data-st="1">Door shut</span><button class="btn cut" data-op="1">Open his side</button></div>
+    <div class="chat" id="chat"><header><span>The baithak<small>Ayesha’s father and Bilal</small></span><span class="tools"><button data-go="kundi">Report</button><button data-go="kundi">Block</button></span></header>
+      <ol><li>Assalam o Alaikum beta. I am Ayesha’s father.</li><li class="me">Walaikum assalam uncle. Thank you for accepting.</li><li class="me">My parents would like to visit, with your ijazat.</li><li>InshaAllah. Sunday after Asr is good for us.</li></ol><footer>Sample chat. It opened because both sides accepted.</footer></div>
+    <p class="msg" role="status" id="msg">Both sides are shut. Nobody sees a face or a number.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="wl" id="wali" data-p aria-labelledby="wlT">
+  <h2 id="wlT"><span>Abu can</span><span>hold the key.</span></h2>
+  <img class="key" src="img/key.webp" alt="" loading="lazy">
+  <div class="wl-b">
+    <div><p>A wali can run the whole profile, or a son or daughter can run it alone. Choose who holds the key to Ayesha’s profile.</p>
+      <div class="hold" role="group" aria-label="Who holds the key"><button aria-pressed="true">Her father</button><button aria-pressed="false">Her mother</button><button aria-pressed="false">Her brother</button><button aria-pressed="false">Ayesha</button></div></div>
+    <div class="phone"><div class="bar"><span id="wb">Kamran sahib, for Ayesha</span><small id="ws">Requests waiting for your answer</small></div>
+      <ul id="wr"><li><b>Bilal R., 31</b><span>Civil engineer, Lahore</span><div class="do"><button>Accept</button><button>Decline</button></div></li><li><b>Hamza T., 30</b><span>Accountant, Karachi</span><div class="do"><button>Accept</button><button>Decline</button></div></li><li><b>Usman A., 33</b><span>Lecturer, Multan</span><div class="do"><button>Accept</button><button>Decline</button></div></li></ul>
+      <p class="note" id="wn">Her father accepts or declines. Ayesha can see every request too.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="sr6" id="search" aria-label="Search">
+  <p class="q d">We are looking for a <label><span class="sr">Bride or groom</span><select id="fg"><option value="f">bride</option><option value="m">groom</option></select></label> aged <label><span class="sr">Age</span><select id="fa"><option value="22-26">22 to 26</option><option value="24-30" selected>24 to 30</option><option value="28-35">28 to 35</option><option value="18-60">any age</option></select></label> in <label><span class="sr">City</span><select id="fc"><option value="">any city</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option><option>Hyderabad</option><option>Multan</option></select></label>, <label><span class="sr">Sect</span><select id="fs"><option value="">any sect</option><option>Sunni</option><option>Shia</option></select></label>, with <label><span class="sr">Education</span><select id="fe"><option value="0">any education</option><option value="2">a bachelor’s</option><option value="3">a master’s</option></select></label>.</p>
+  <div class="res-h"><span id="rc" role="status">5 homes to knock on</span><span>Sample data</span></div>
+  <ul class="res" id="res"><li><b>Ayesha K.</b><span class="a">27</span><span>Karachi<span class="hid"></span></span><span class="hid">Sunni</span><span>Doctor, MBBS</span><span class="hid">Run by father</span><img src="img/seal.webp" alt="Approved"></li><li><b>Hira S.</b><span class="a">25</span><span>Islamabad<span class="hid"></span></span><span class="hid">Sunni</span><span>Teacher, BS English</span><span class="hid">Run by mother</span><img src="img/seal.webp" alt="Approved"></li><li><b>Zainab M.</b><span class="a">29</span><span>Hyderabad<span class="hid"></span></span><span class="hid">Shia</span><span>Pharmacist, Pharm-D</span><span class="hid">Run by father</span><img src="img/seal.webp" alt="Approved"></li><li><b>Maryam F.</b><span class="a">30</span><span>Lahore<span class="hid"></span></span><span class="hid">Sunni</span><span>Lecturer, MPhil Physics</span><span class="hid">Run by herself</span><img src="img/seal.webp" alt="Approved"></li><li><b>Sana J.</b><span class="a">24</span><span>Karachi<span class="hid"></span></span><span class="hid">Shia</span><span>Bank officer, BBA</span><span class="hid">Run by brother</span><img src="img/seal.webp" alt="Approved"></li></ul>
+</section>
+
+<!-- 7 -->
+<section class="kd" id="kundi" data-scene="kd" aria-label="Report and block">
+  <div class="ks"><div class="doors" aria-hidden="true"><div class="leaf l"><div class="f"></div><div class="e"></div></div><div class="leaf r"><div class="f"></div><div class="e"></div></div></div>
+    <h2 class="a">Rude? Asking for money?</h2><h2 class="b" aria-hidden="true">Kundi laga di. Bolted.</h2>
+    <div class="rail" aria-hidden="true"><img class="bar" src="img/bar.webp" alt=""><img class="brk" style="left:17vw" src="img/brk.webp" alt=""><img class="brk" style="left:83vw" src="img/brk.webp" alt=""></div>
+    <div class="low">
+      <div class="rep"><fieldset style="margin:0"><legend style="margin-bottom:14px">Report, from any profile or chat</legend><label><input type="radio" name="rp" value="a"><span>Asked for money</span></label><label><input type="radio" name="rp" value="b"><span>Rude messages</span></label><label><input type="radio" name="rp" value="c"><span>Fake profile</span></label><label><input type="radio" name="rp" value="d"><span>Already married</span></label></fieldset><p class="out" role="status" id="ro">Pick a reason. The admin sees it with the chat attached.</p></div>
+      <div class="blk"><p>Block, in one slide</p><div class="slide cut" id="sl"><div class="fill"></div><span class="tx" id="sx">Slide to block</span><button class="kn" aria-label="Block this person"><img src="img/plate.webp" alt="" draggable="false"></button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="am" id="admin" aria-labelledby="amT">
+  <div class="am-h"><h2 id="amT">Nothing goes live without a seal.</h2><p>This is the admin panel. Open a waiting profile, check it, and press the seal on it yourself.</p></div>
+  <div class="win" data-t="0" id="win">
+    <div class="tabs" role="tablist" aria-label="Admin panel"><strong>Ijazat admin</strong><button role="tab" aria-selected="true">Approvals <span id="wc">4</span></button><button role="tab" aria-selected="false">Reports <span>2</span></button><button role="tab" aria-selected="false">Members</button><button role="tab" aria-selected="false">Payments</button></div>
+    <div class="list" id="ql"><button aria-current="true" class="" data-q="0">Maryam F.<small>Lahore, 30</small></button><button aria-current="false" class="" data-q="1">Danish Q.<small>Hyderabad, 26</small></button><button aria-current="false" class="" data-q="2">Sana J.<small>Karachi, 24</small></button><button aria-current="false" class="" data-q="3">Hassan B.<small>Karachi, 29</small></button></div>
+    <div class="cas" id="qc"><h3>Maryam F.</h3><p style="font-weight:600">Lahore, 30. Sample profile</p><ul class="chk"><li>Phone check <b>Phone matched</b></li><li>CNIC check <b>CNIC matched</b></li><li>Photo <b>Photo reviewed</b></li><li>Managed by <b>Herself</b></li><li>Visible to members <b>No</b></li></ul><div class="act"><button class="btn cut" data-a="1">Press the seal</button><button class="btn cut no" data-a="2">Send back</button></div><img class="wax " src="img/seal.webp" alt=""></div>
+    <div class="full" id="qf"></div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section class="pl" id="plans" aria-labelledby="plT">
+  <h2 id="plT">How wide should it open?</h2>
+  <div class="pl-g">
+    <div class="pdw" style="--cw:30vw"><div class="pt"><h3>Dehleez</h3><p class="pr">Free</p><ul><li>Make a profile and get it approved</li><li>Search with every filter</li></ul></div><div class="pd" style="--h:31vh;--hm:44vw;--o:.2"><span class="ap"><span class="bx"><span class="lit"></span><span class="doors"><span class="leaf l"><span class="f"></span><span class="e"></span></span><span class="leaf r"><span class="f"></span><span class="e"></span></span></span></span></span></div></div>
+    <div class="pdw" style="--cw:38vw"><div class="pt"><h3>Aangan</h3><p class="pr">Rs — a month</p><ul><li>Send more rishta requests</li><li>See who has asked about your profile</li><li>Chat opens when both sides accept</li></ul></div><div class="pd" style="--h:44vh;--hm:62vw;--o:.5"><span class="ap"><span class="bx"><span class="lit"></span><span class="doors"><span class="leaf l"><span class="f"></span><span class="e"></span></span><span class="leaf r"><span class="f"></span><span class="e"></span></span></span></span></span></div></div>
+    <div class="pdw" style="--cw:46vw"><div class="pt"><h3>Baithak</h3><p class="pr">Rs — a month</p><ul><li>Everything in Aangan</li><li>One family account for two or more children</li><li>Your profile is checked first in the queue</li></ul></div><div class="pd" style="--h:60vh;--hm:80vw;--o:.8"><span class="ap"><span class="bx"><span class="lit"></span><span class="doors"><span class="leaf l"><span class="f"></span><span class="e"></span></span><span class="leaf r"><span class="f"></span><span class="e"></span></span></span></span></span></div></div>
+  </div>
+  <div class="pay"><p>Pay with</p><div class="ways" role="group" aria-label="Payment method"><button aria-pressed="true">JazzCash</button><button aria-pressed="false">Easypaisa</button><button aria-pressed="false">Card</button></div><output id="po">Enter your JazzCash number, approve the request on your phone, and the plan starts.</output></div>
+</section>
+
+<!-- 10 -->
+<section class="an" data-scene="an" aria-label="Come in">
+  <div class="as"><img class="court" src="img/dawn.webp" alt="The same courtyard in morning light" loading="lazy"><div class="wash"></div>
+    <div class="txt"><h2>Andar tashreef laiye.</h2><div class="r"><p>Ijazat is a concept. The name, profiles, chats and plans on this page are samples, made to show how the real platform could look and work on phone and desktop, in English and Urdu.</p><p>Concept design by Moiz Hussain, web developer, Karachi.<br><a href="#top" style="display:inline-block;padding:11px 0">Back to the door</a></p><span class="ur" lang="ur">اندر تشریف لائیے</span></div></div>
+    <div class="doors" aria-hidden="true"><div class="leaf l"><div class="f"></div><div class="e"></div></div><div class="leaf r"><div class="f"></div><div class="e"></div></div></div>
+  </div>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),seg=(p,a,b)=>{const t=cl((p-a)/(b-a));return t*t*(3-2*t)};
+/* ---- scroll scenes: sticky + CSS variables ---- */
+if(!still){
+ const sc=$$('[data-scene]').map(el=>({el,k:el.dataset.scene,s:el.firstElementChild.matches('h1')?el.children[1]:el.firstElementChild,p:-1,q:null})),ws=$$('[data-w]'),wl=$('.wl');const trk=$('.trk');
+ const draw={
+  gate(s,p){s.setProperty('--s',seg(p,.02,.2));s.setProperty('--o',seg(p,.08,.62));s.setProperty('--z',seg(p,.3,.8));s.setProperty('--v',seg(p,.62,.78));s.setProperty('--c',seg(p,.66,.86))},
+  tq(s,p){trk.style.transform=`translate3d(${-seg2(p)*(trk.scrollWidth-innerWidth)}px,0,0)`},
+  kd(s,p,e){s.setProperty('--o',.34*(1-seg(p,0,.34)));s.setProperty('--p',seg(p,.3,.72));e.classList.toggle('bolted',p>.66)},
+  an(s,p){s.setProperty('--o',.03+seg(p,.04,.62)*1.03);s.setProperty('--q',seg(p,.42,.8));s.setProperty('--z',seg(p,0,.9))}};
+ const seg2=p=>cl((p-.03)/.92);
+ let run=0;const tick=()=>{let more=0;const vh=innerHeight;for(const c of sc){const r=c.el.getBoundingClientRect();const q=c.k=='an'?cl((vh*.55-r.top)/(r.height-vh*.45)):cl(-r.top/(r.height-vh));c.q=q;if(c.p<0)c.p=q;const d=q-c.p;if(Math.abs(d)>.0004){c.p+=d*.16;more=1}else c.p=q;if(r.top<vh*1.2&&r.bottom>-vh*.2)draw[c.k](c.s.style,c.p,c.el)}
+  for(const w of ws){const r=w.getBoundingClientRect();w.style.setProperty('--p',seg((vh-r.top)/vh,.08,.5).toFixed(3))}
+  {const r=wl.getBoundingClientRect();wl.style.setProperty('--p',cl((vh-r.top)/(vh+r.height*.7)).toFixed(3))}
+  run=0;if(more)go()};
+ const go=()=>{if(!run){run=1;requestAnimationFrame(tick)}};addEventListener('scroll',go,{passive:true});addEventListener('resize',go);tick();
+}
+/* knock */
+const knock=el=>{el.classList.remove('go');void el.offsetWidth;el.classList.add('go')};
+if(!still)setTimeout(()=>knock($('.gate .leaf.r .knk')),900);
+$$('.gate .knk').forEach(k=>k.addEventListener('click',()=>knock(k)));
+/* ---- biodata, two languages ---- */
+const B={en:[['Age','27'],['City','Karachi'],['Education','MBBS'],['Work','House officer'],['Sect','Sunni'],['Family','Two brothers, one sister'],['Looking for','28 to 34, prays, settled in Karachi'],['Managed by','Her father']],ur:[['عمر','۲۷ سال'],['شہر','کراچی'],['تعلیم','ایم بی بی ایس'],['پیشہ','ڈاکٹر'],['مسلک','سنی'],['خاندان','دو بھائی، ایک بہن'],['تلاش','۲۸ سے ۳۴ سال، نماز کے پابند، کراچی میں مقیم'],['نگران','والد']]};
+const bio=l=>{$('#bd').innerHTML=B[l].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');$('#sheet').classList.toggle('u',l=='ur');$('#bd').lang=l;$$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l))};
+$$('.lang button').forEach(b=>b.onclick=()=>bio(b.dataset.l));bio('en');
+/* ---- the door both sides must open ---- */
+const dk=$('.dk'),lv=$$('.dk .leaf'),op=[0,0],ob=$$('[data-op]'),st=$$('[data-st]'),msg=$('#msg'),tm=[];
+const nm=['her','his'];
+function paint(){const n=op[0]+op[1];lv.forEach((l,i)=>l.style.setProperty('--o',op[i]?.92:0));st.forEach((s,i)=>s.textContent=op[i]?(n==2?'Accepted':'Accepted, waiting'):'Door shut');
+ dk.classList.toggle('two',n==2);ob.forEach((b,i)=>b.textContent=n==2?'Shut the door again':op[i]?`Shut ${nm[i]} side`:`Open ${nm[i]} side`);
+ $$('[data-cap]').forEach(c=>c.textContent=n==2?'Photo clear':'Photo blurred');
+ msg.textContent=['Both sides are shut. Nobody sees a face or a number.',op[0]?'Her side said yes. The photos stay blurred until he does too.':'His side said yes. The photos stay blurred until she does too.','Dono taraf se haan. The blur lifts and the chat opens.'][n];
+ if(n==2&&!still&&!$('.pet',dk))for(let i=0;i<46;i++){const e=document.createElement('i'),q=Math.random;e.className='pet';e.style.cssText=`--w:${10+q()*16}px;--l:${q()*100}%;--d:${3.2+q()*3}s;--y:${.25+q()*1.7}s;--m:${(q()-.5)*220}px;--r:${360+q()*900}deg`;e.onanimationend=()=>e.remove();$('.dk-g').append(e)}
+ tm.splice(0).forEach(clearTimeout);$$('.chat li').forEach((l,i)=>{l.classList.remove('on');if(n==2)tm.push(setTimeout(()=>l.classList.add('on'),still?0:900+i*850))})}
+ob.forEach((b,i)=>b.onclick=()=>{if(op[0]&&op[1])op[0]=op[1]=0;else{op[i]^=1;if(op[i])knock($('.knk',lv[i]))}paint()});
+lv.forEach((l,i)=>{let x0,o0,mv,o;l.addEventListener('pointerdown',e=>{x0=e.clientX;o0=op[i]?.92:0;o=o0;mv=0;l.setPointerCapture(e.pointerId);l.classList.add('drag')});
+ l.addEventListener('pointermove',e=>{if(x0==null)return;const d=(e.clientX-x0)*(i?1:-1);if(Math.abs(d)>4)mv=1;o=cl(o0+d/(l.offsetWidth*.8),0,.92);l.style.setProperty('--o',o)});
+ const up=()=>{if(x0==null)return;x0=null;l.classList.remove('drag');op[i]=mv?+(o>.4):op[i]^1;paint()};l.addEventListener('pointerup',up);l.addEventListener('pointercancel',()=>{x0=null;l.classList.remove('drag');paint()})});
+paint();
+$$('[data-go]').forEach(b=>b.onclick=()=>{const k=$('#'+b.dataset.go);scrollTo({top:k.offsetTop+(still?0:(k.offsetHeight-innerHeight)*.8),behavior:still?'auto':'smooth'})});
+/* ---- wali ---- */
+const WH=[['Kamran sahib, for Ayesha','Requests waiting for your answer','Her father accepts or declines. Ayesha can see every request too.'],['Nasreen begum, for Ayesha','Requests waiting for your answer','Her mother accepts or declines. Ayesha can see every request too.'],['Saad, for his sister Ayesha','Requests waiting for your answer','Her brother accepts or declines. Ayesha can see every request too.'],['Ayesha K.','Your requests','Ayesha answers for herself. She can hand the key to a wali at any time.']];
+const hb=$$('.hold button');hb.forEach((b,i)=>b.onclick=()=>{hb.forEach(x=>x.setAttribute('aria-pressed',x==b));[$('#wb').textContent,$('#ws').textContent,$('#wn').textContent]=WH[i]});
+$('#wr').onclick=e=>{const b=e.target.closest('button');if(!b)return;const y=b.textContent=='Accept';b.parentNode.innerHTML=`<em>${y?'Accepted':'Declined politely'}</em>`};
+/* ---- search ---- */
+const P=[['Ayesha K.','f',27,'Karachi','Sunni',2,'MBBS','Doctor','Father'],['Hira S.','f',25,'Islamabad','Sunni',2,'BS English','Teacher','Mother'],['Zainab M.','f',29,'Hyderabad','Shia',2,'Pharm-D','Pharmacist','Father'],['Maryam F.','f',30,'Lahore','Sunni',3,'MPhil Physics','Lecturer','Herself'],['Sana J.','f',24,'Karachi','Shia',2,'BBA','Bank officer','Brother'],['Iqra N.','f',23,'Multan','Sunni',1,'Intermediate','Runs a tailoring shop','Mother'],['Fatima A.','f',32,'Karachi','Sunni',3,'MS Data Science','Analyst','Herself'],['Bilal R.','m',31,'Lahore','Sunni',2,'BE Civil','Civil engineer','Himself'],['Hamza T.','m',30,'Karachi','Sunni',3,'ACCA, MBA','Accountant','Mother'],['Usman A.','m',33,'Multan','Sunni',3,'MPhil Urdu','Lecturer','Father'],['Ali Raza Z.','m',28,'Islamabad','Shia',2,'BS Software','Developer','Himself'],['Danish Q.','m',26,'Hyderabad','Sunni',1,'Diploma','Runs a family shop','Father'],['Hassan B.','m',29,'Karachi','Shia',2,'BDS','Dentist','Mother']];
+const F=['fg','fa','fc','fs','fe'].map(i=>$('#'+i));
+const find=()=>{const[g,a,c,s,e]=F.map(f=>f.value),[lo,hi]=a.split('-').map(Number);const r=P.filter(p=>p[1]==g&&p[2]>=lo&&p[2]<=hi&&(!c||p[3]==c)&&(!s||p[4]==s)&&p[5]>=+e);$('#rc').textContent=r.length+(r.length==1?' home':' homes')+' to knock on';
+ $('#res').innerHTML=r.map((p,i)=>`<li style="animation-delay:${i*60}ms"><b>${p[0]}</b><span class="a">${p[2]}</span><span>${p[3]}<span class="hid"></span></span><span class="hid">${p[4]}</span><span>${p[7]}, ${p[6]}</span><span class="hid">Run by ${p[8].toLowerCase()}</span><img src="img/seal.webp" alt="Approved"></li>`).join('')||'<li class="none">No home matches yet. Try a wider age or another city.</li>'};
+F.forEach(f=>f.onchange=find);find();
+/* ---- report + block ---- */
+$$('[name=rp]').forEach(r=>r.onchange=()=>$('#ro').textContent='Reported: '+r.nextElementSibling.textContent.toLowerCase()+'. The chat is locked while the admin reads it. They are not told who reported.');
+{const s=$('#sl'),k=$('.kn',s),t=$('#sx');let x0=null,x=0,on=0;const mx=()=>s.clientWidth-k.offsetWidth;const set=v=>{x=cl(v,0,mx());s.style.setProperty('--x',x+'px')};const end=y=>{s.classList.add('snap');s.classList.toggle('on',!!y);on=y;set(y?mx():0);t.textContent=y?'Blocked. Tap to undo':'Slide to block'};
+ k.addEventListener('pointerdown',e=>{x0=e.clientX-x;s.classList.remove('snap');k.setPointerCapture(e.pointerId)});k.addEventListener('pointermove',e=>{if(x0!=null)set(e.clientX-x0)});k.addEventListener('pointerup',()=>{if(x0==null)return;x0=null;end(on?0:x>mx()*.6?1:0)});k.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();end(on?0:1)}})}
+/* ---- admin ---- */
+const Q=[['Maryam F.','Lahore, 30','Phone matched','CNIC matched','Photo reviewed','Herself'],['Danish Q.','Hyderabad, 26','Phone matched','CNIC matched','Photo reviewed','Father'],['Sana J.','Karachi, 24','Phone matched','Waiting for CNIC','Photo reviewed','Brother'],['Hassan B.','Karachi, 29','Phone matched','CNIC matched','Photo too old','Mother']].map(a=>({a,s:0}));let cur=0;
+const win=$('#win');
+const qd=(hit)=>{$('#ql').innerHTML=Q.map((q,i)=>`<button aria-current="${i==cur}" class="${q.s?'ok':''}" data-q="${i}">${q.a[0]}<small>${q.s==1?'Approved, live now':q.s==2?'Sent back for changes':q.a[1]}</small></button>`).join('');const q=Q[cur],a=q.a;
+ $('#qc').innerHTML=`<h3>${a[0]}</h3><p style="font-weight:600">${a[1]}. Sample profile</p><ul class="chk"><li>Phone check <b>${a[2]}</b></li><li>CNIC check <b>${a[3]}</b></li><li>Photo <b>${a[4]}</b></li><li>Managed by <b>${a[5]}</b></li><li>Visible to members <b>${q.s==1?'Yes':'No'}</b></li></ul><div class="act">${q.s?'<button class="btn cut no" data-a="0">Undo</button>'+(Q.some(x=>!x.s)?'<button class="btn cut" data-a="n">Next profile</button>':''):'<button class="btn cut" data-a="1">Press the seal</button><button class="btn cut no" data-a="2">Send back</button>'}</div><img class="wax ${q.s==1?'on':''}" src="img/seal.webp" alt="${q.s==1?'Approved':''}">`;
+ $('#wc').textContent=Q.filter(x=>!x.s).length;if(hit){win.classList.remove('hit');void win.offsetWidth;win.classList.add('hit')}};
+$('#ql').onclick=e=>{const b=e.target.closest('[data-q]');if(b){cur=+b.dataset.q;qd()}};
+$('#qc').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;if(b.dataset.a=='n'){cur=Q.findIndex(x=>!x.s);qd()}else{Q[cur].s=+b.dataset.a;qd(b.dataset.a=='1')}};qd();
+const T=[,['Reports',['Reported','Reason','Status','Action'],[['Profile 1042','Asked for money','Chat attached','Suspend'],['Profile 0987','Fake photo','Photo attached','Ask for CNIC']]],['Members and sign-ups',['Name','Signed up','Managed by','Status'],[['Ayesha K.','Today','Father','Live'],['Bilal R.','Yesterday','Himself','Live'],['Zainab M.','Last week','Father','Live'],['Sana J.','Today','Brother','Waiting']]],['Payments',['Member','Plan','Paid with','Amount'],[['Hamza T.','Aangan','JazzCash','Rs —'],['Fatima A.','Baithak','Card','Rs —'],['Usman A.','Aangan','Easypaisa','Rs —']]]];
+const tb=$$('.tabs button');tb.forEach((b,i)=>b.onclick=()=>{tb.forEach(x=>x.setAttribute('aria-selected',x==b));win.dataset.t=i;if(i){const[t,h,r]=T[i];$('#qf').innerHTML=`<h3>${t}</h3><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(y=>`<td>${y}</td>`).join('')}</tr>`).join('')}</table><p style="margin-top:20px;font-weight:600">Sample data</p>`}});
+/* ---- pay ---- */
+const pw=['Enter your JazzCash number, approve the request on your phone, and the plan starts.','Enter your Easypaisa number, approve the request in the app, and the plan starts.','Visa or Mastercard, on the bank’s own secure page. The card number never reaches Ijazat.'],pb=$$('.ways button');pb.forEach((b,i)=>b.onclick=()=>{pb.forEach(x=>x.setAttribute('aria-pressed',x==b));$('#po').textContent=pw[i]});$('#po').textContent=pw[0];
+})();
+</script>
+</body>
+</html>
